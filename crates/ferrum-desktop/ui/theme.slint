@@ -1,0 +1,91 @@
+export global Theme {
+    in-out property <bool> dark-mode: true;
+    in-out property <int> grad-preset: 0; // 0=天空蓝(默认), 1=翡翠绿, 2=琥珀金, 3=冰川青
+    in-out property <angle> flow-angle: 0deg;
+
+    // =========================================================================
+    // X链 · Obsidian Dark & Crisp Porcelain Light Desktop Palette
+    // =========================================================================
+
+    // Stage & Sidebar backgrounds
+    out property <brush> stage-bg: dark-mode ? #17191e : #f4f7fb;
+    out property <color> bg: dark-mode ? #17191e : #f4f7fb;
+    out property <color> rail-bg: dark-mode ? #121418 : #edf1f7;
+
+    // Clean Tonal Surfaces (Dark obsidian elevated / Light pure snow-white cards)
+    out property <color> card: dark-mode ? #1e2127 : #ffffff;
+    out property <brush> glass-sheen: transparent;
+    out property <color> glass-rim-color: dark-mode ? #ffffff12 : #0f172a17;
+    out property <brush> glass-rim: glass-rim-color;
+    out property <color> card-border: dark-mode ? #ffffff14 : #0f172a18;
+    out property <color> input-border: dark-mode ? #ffffff1e : #cbd5e1;
+    out property <color> divider-subtle: dark-mode ? #ffffff12 : #0f172a14;
+
+    // Neutral recessed surfaces & Segmented Control tokens
+    out property <color> surface-subtle: dark-mode ? #242830 : #f8fafc;
+    out property <color> secondary: dark-mode ? #242830 : #f1f5f9;
+    out property <color> secondary-hover: dark-mode ? #2c313c : #e2e8f0;
+    out property <color> track-bg: dark-mode ? #16181d : #edf2f7;
+    out property <color> track-border: dark-mode ? #ffffff12 : #0f172a14;
+    out property <color> thumb-bg: dark-mode ? #2b303a : #ffffff;
+    out property <color> thumb-border: dark-mode ? #ffffff1a : #0f172a16;
+
+    // High-contrast typography (WCAG AA+ in both Dark and Light)
+    out property <color> fg: dark-mode ? #f1f5f9 : #0f172a;
+    out property <color> fg-2: dark-mode ? #a2adbc : #334155;
+    out property <color> fg-3: dark-mode ? #8f9cad : #475569;
+
+    // Active Theme Accent (0=天空蓝, 1=翡翠绿, 2=琥珀金, 3=冰川青 — drives ALL buttons, switches, tabs, badges & focus rings!)
+    out property <color> blue: grad-preset == 0 ? (dark-mode ? #60a5fa : #2563eb)
+                             : grad-preset == 1 ? (dark-mode ? #34d399 : #059669)
+                             : grad-preset == 2 ? (dark-mode ? #fbbf24 : #d97706)
+                             : (dark-mode ? #22d3ee : #0284c7);
+    out property <color> blue-strong: grad-preset == 0 ? (dark-mode ? #2563eb : #1d4ed8)
+                                    : grad-preset == 1 ? (dark-mode ? #10b981 : #059669)
+                                    : grad-preset == 2 ? (dark-mode ? #f59e0b : #d97706)
+                                    : (dark-mode ? #06b6d4 : #0284c7);
+    out property <color> blue-hover: grad-preset == 0 ? (dark-mode ? #3b82f6 : #1e40af)
+                                   : grad-preset == 1 ? (dark-mode ? #34d399 : #047857)
+                                   : grad-preset == 2 ? (dark-mode ? #fbbf24 : #b45309)
+                                   : (dark-mode ? #22d3ee : #0369a1);
+    out property <color> blue-soft: grad-preset == 0 ? (dark-mode ? #3b82f626 : #2563eb1a)
+                                  : grad-preset == 1 ? (dark-mode ? #10b98126 : #0596691a)
+                                  : grad-preset == 2 ? (dark-mode ? #f59e0b26 : #d977061a)
+                                  : (dark-mode ? #06b6d426 : #0284c71a);
+    out property <color> blue-border: grad-preset == 0 ? (dark-mode ? #60a5fa55 : #2563eb44)
+                                    : grad-preset == 1 ? (dark-mode ? #34d39955 : #05966944)
+                                    : grad-preset == 2 ? (dark-mode ? #fbbf2455 : #d9770644)
+                                    : (dark-mode ? #22d3ee55 : #0284c744);
+    out property <color> blue-shadow: grad-preset == 0 ? #2563eb30
+                                    : grad-preset == 1 ? #05966930
+                                    : grad-preset == 2 ? #d9770630
+                                    : #0284c730;
+
+    // Semantic Status Colors
+    out property <color> green: dark-mode ? #34d399 : #059669;
+    out property <color> green-soft: dark-mode ? #34d39924 : #10b98122;
+    out property <color> cyan: dark-mode ? #38bdf8 : #0369a1;
+    out property <color> cyan-soft: dark-mode ? #38bdf824 : #0284c71a;
+    out property <color> gem-violet: dark-mode ? #a78bfa : #6d28d9;
+    out property <color> gem-violet-soft: dark-mode ? #a78bfa24 : #6d28d918;
+    out property <color> violet: dark-mode ? #a2adbc : #475569;
+    out property <color> amber: dark-mode ? #fb923c : #c2410c;
+    out property <color> amber-soft: dark-mode ? #fb923c24 : #c2410c1c;
+    out property <color> red: dark-mode ? #f87171 : #dc2626;
+    out property <color> red-soft: dark-mode ? #f8717124 : #dc26261a;
+
+    // Shadows & Toast
+    out property <color> card-shadow: dark-mode ? #00000000 : #0f172a0c;
+    out property <color> tile-shadow: dark-mode ? #00000038 : #0f172a12;
+    out property <color> toast-bg: dark-mode ? #242830 : #ffffff;
+    out property <color> toast-fg: dark-mode ? #f1f5f9 : #0f172a;
+
+    // Gradient tokens
+    out property <color> g1: blue-hover;
+    out property <color> g2: blue;
+    out property <color> g3: green;
+    out property <brush> flow-brush: grad-preset == 0 ? @linear-gradient(90deg, #38bdf8 0%, #2563eb 100%)
+                                   : grad-preset == 1 ? @linear-gradient(90deg, #34d399 0%, #059669 100%)
+                                   : grad-preset == 2 ? @linear-gradient(90deg, #fbbf24 0%, #d97706 100%)
+                                   : @linear-gradient(90deg, #22d3ee 0%, #0284c7 100%);
+}

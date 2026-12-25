@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ferrum-core",
+    "crates/ferrum-desktop",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+# Compile dependencies (slint, tiny-skia) with full optimization even in dev mode for 60fps UI!
+[profile.dev.package."*"]
+opt-level = 3

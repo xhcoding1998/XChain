@@ -1,0 +1,22 @@
+# Rust build artifacts
+/target/
+
+# Local packaged binaries & private test subscriptions (NEVER commit!)
+/dist/
+*.exe
+*.dmg
+*.zip
+*.dat
+*.db
+*.tmp
+*.log
+
+# Legacy files
+/installer/ClashFly.iss
+/assets/ClashFly.ico
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

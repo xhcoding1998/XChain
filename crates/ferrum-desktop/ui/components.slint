@@ -1,0 +1,254 @@
+import { Theme } from "theme.slint";
+
+// =============================================================================
+// X链 · UNIFIED DESIGN SYSTEM COMPONENTS (14px Cards · 10px Controls · Zero Jitter)
+// =============================================================================
+
+// Unified Tonal Card (Consistent 14px radius + 1px hairline border + light-only subtle elevation)
+export component GlassCard inherits Rectangle {
+    in property <length> corner-radius: 14px;
+    in property <color> fill-color: Theme.card;
+    in property <bool> elevated: true;
+
+    border-radius: corner-radius;
+    background: fill-color;
+    border-width: 1px;
+    border-color: Theme.card-border;
+    drop-shadow-blur: (elevated && !Theme.dark-mode) ? 10px : 0px;
+    drop-shadow-offset-y: (elevated && !Theme.dark-mode) ? 2px : 0px;
+    drop-shadow-color: (elevated && !Theme.dark-mode) ? Theme.card-shadow : transparent;
+    clip: true;
+
+    @children
+}
+
+// Unified Pill Switch (36x20px, zero layout shift)
+export component ToggleSwitch inherits Rectangle {
+    in-out property <bool> checked: false;
+    callback toggled(bool);
+
+    width: 36px;
+    height: 20px;
+    border-radius: 10px;
+    background: checked ? Theme.blue-strong : Theme.track-bg;
+    border-width: checked ? 0px : 1px;
+    border-color: Theme.card-border;
+    animate background { duration: 160ms; easing: ease-out; }
+
+    Rectangle {
+        width: 14px;
+        height: 14px;
+        border-radius: 7px;
+        background: #ffffff;
+        y: 3px;
+        x: checked ? 19px : 3px;
+        drop-shadow-blur: 3px;
+        drop-shadow-offset-y: 1px;
+        drop-shadow-color: #0f172a28;
+        animate x { duration: 180ms; easing: cubic-bezier(0.22, 1, 0.36, 1); }
+    }
+
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => {
+            root.checked = !root.checked;
+            root.toggled(root.checked);
+        }
+    }
+}
+
+// Unified Segmented Tab Control (10px outer radius, crisp card surface + smooth left-to-right sliding active pill, ZERO jitter!)
+export component SegmentedPill inherits Rectangle {
+    in property <[string]> labels: ["规则模式", "全局模式"];
+    in-out property <int> current-index: 0;
+    callback changed(int);
+
+    height: 36px;
+    border-radius: 10px;
+    background: Theme.card;
+    border-width: 1px;
+    border-color: Theme.input-border;
+    clip: true;
+
+    property <int> count: Math.max(1, labels.length);
+    property <length> seg-w: (self.width - 6px - (count - 1) * 3px) / count;
+
+    // Smooth left-to-right sliding active indicator pill
+    Rectangle {
+        x: 3px + root.current-index * (seg-w + 3px);
+        y: 3px;
+        width: seg-w;
+        height: parent.height - 6px;
+        border-radius: 7.5px;
+        background: Theme.blue-soft;
+        border-width: 1px;
+        border-color: Theme.blue-border;
+        animate x { duration: 220ms; easing: cubic-bezier(0.22, 1, 0.36, 1); }
+        animate background, border-color { duration: 160ms; }
+    }
+
+    for label[idx] in root.labels : Rectangle {
+        x: 3px + idx * (seg-w + 3px);
+        y: 3px;
+        width: seg-w;
+        height: parent.height - 6px;
+        border-radius: 7.5px;
+        background: (current-index != idx && seg-ta.has-hover) ? Theme.secondary : transparent;
+        animate background { duration: 140ms; }
+
+        Text {
+            text: label;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: current-index == idx ? Theme.blue : (seg-ta.has-hover ? Theme.fg : Theme.fg-2);
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            animate color { duration: 160ms; }
+        }
+
+        seg-ta := TouchArea {
+            mouse-cursor: pointer;
+            clicked => {
+                if (current-index != idx) {
+                    current-index = idx;
+                    root.changed(idx);
+                }
+            }
+        }
+    }
+}
+
+export component ModeSegment inherits SegmentedPill {
+    height: 36px;
+    labels: ["规则模式", "全局模式"];
+}
+
+// Unified Selectable Node / Option Card (12px radius, clean active highlight)
+export component FlowingCard inherits Rectangle {
+    in property <bool> active-border: false;
+    in property <color> fill-color: Theme.secondary;
+    in property <length> corner-radius: 12px;
+    callback clicked();
+
+    border-radius: corner-radius;
+    background: active-border ? Theme.blue-soft : fill-color;
+    border-width: 1px;
+    border-color: active-border ? Theme.blue-border : Theme.card-border;
+    clip: true;
+    animate background, border-color { duration: 140ms; }
+
+    @children
+}
+
+// Unified Nav Tile (kept for compatibility)
+export component NavGridTile inherits Rectangle {
+    in property <string> label;
+    in property <image> icon;
+    in property <color> gem-color: Theme.blue;
+    in property <color> gem-soft: Theme.blue-soft;
+    in property <bool> active: false;
+    callback clicked();
+
+    height: 38px;
+    border-radius: 10px;
+    background: active ? Theme.thumb-bg : (nt-ta.has-hover ? Theme.secondary : transparent);
+    border-width: active ? 1px : 0px;
+    border-color: Theme.card-border;
+    animate background { duration: 140ms; }
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 8px;
+        alignment: center;
+        VerticalLayout {
+            alignment: center;
+            Image {
+                width: 16px;
+                height: 16px;
+                colorize: active ? Theme.blue : (nt-ta.has-hover ? Theme.fg : Theme.fg-2);
+                source: icon;
+            }
+        }
+        Text {
+            text: label;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: active ? Theme.fg : (nt-ta.has-hover ? Theme.fg : Theme.fg-2);
+            vertical-alignment: center;
+        }
+    }
+
+    nt-ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+}
+
+export component SmoothScroll inherits Rectangle {
+    in-out property <length> content-width <=> flick.content-width;
+    in-out property <length> content-height <=> flick.content-height;
+    in-out property <length> scroll-y <=> flick.content-y;
+    in property <bool> show-scrollbar: false;
+    out property <length> visible-width: self.width;
+    out property <length> visible-height: self.height;
+
+    background: transparent;
+    clip: true;
+
+    flick := Flickable {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
+        interactive: false;
+        content-width: parent.width;
+        @children
+    }
+
+    property <bool> scrollable: flick.content-height > self.height + 2px;
+    property <length> max-scroll: Math.max(1px, flick.content-height - self.height);
+    property <length> track-h: Math.max(20px, self.height - 8px);
+    property <length> thumb-h: Math.clamp((self.height / Math.max(1px, flick.content-height)) * track-h, 28px, track-h);
+    property <float> scroll-ratio: Math.clamp(-flick.content-y / max-scroll, 0.0, 1.0);
+
+    if show-scrollbar && scrollable : Rectangle {
+        x: parent.width - 10px;
+        y: 4px;
+        width: 10px;
+        height: track-h;
+        background: transparent;
+
+        sb-ta := TouchArea {
+            mouse-cursor: pointer;
+            property <length> drag-start-y;
+            property <length> drag-start-vy;
+            pointer-event(ev) => {
+                if (ev.kind == PointerEventKind.down && ev.button == PointerEventButton.left) {
+                    drag-start-y = self.mouse-y;
+                    drag-start-vy = flick.content-y;
+                }
+            }
+            moved => {
+                if (self.pressed) {
+                    let dy = self.mouse-y - drag-start-y;
+                    let avail = Math.max(1px, track-h - thumb-h);
+                    let next-vy = drag-start-vy - (dy / avail) * max-scroll;
+                    flick.content-y = Math.clamp(next-vy, -max-scroll, 0px);
+                }
+            }
+        }
+
+        Rectangle {
+            width: (sb-ta.has-hover || sb-ta.pressed) ? 6px : 4px;
+            height: thumb-h;
+            x: parent.width - self.width - 2px;
+            y: scroll-ratio * (track-h - thumb-h);
+            border-radius: self.width / 2;
+            background: Theme.fg-3;
+            opacity: sb-ta.pressed ? 0.78 : (sb-ta.has-hover ? 0.58 : 0.28);
+            animate width { duration: 140ms; easing: ease-out; }
+            animate opacity { duration: 160ms; easing: ease-out; }
+        }
+    }
+}
